@@ -1,0 +1,47 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+
+using namespace std;
+
+void greet() {
+    cout << "Let's play the Number Guessing Game" << endl;
+}
+
+int getRange() {
+    int range;
+    cout << "You decide on the range [1..UB]: ";
+    cin >> range;
+    return range;
+}
+
+int generateNumber(int upper) {
+    srand(time(0));
+    return rand() % upper + 1;
+}
+
+void playGame(int secret, int upper) {
+    int guess, tries = 0;
+    cout << "I'll pick a number between 1-" << upper << endl;
+    cout << "You try to guess the number." << endl;
+    do {
+        cout << "Your guess? ";
+        cin >> guess;
+        tries++;
+        if (guess < secret)
+            cout << "Try Higher!" << endl;
+        else if (guess > secret)
+            cout << "Try Lower!" << endl;
+        else
+            cout << "That is correct!" << endl;
+    } while (guess != secret);
+    cout << "That took you " << tries << " tries!" << endl;
+}
+
+int main() {
+    greet();
+    int upper = getRange();
+    int secret = generateNumber(upper);
+    playGame(secret, upper);
+    return 0;
+}

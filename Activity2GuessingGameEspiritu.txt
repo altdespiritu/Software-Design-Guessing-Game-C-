@@ -1,0 +1,46 @@
+#include <iostream>
+using namespace std;
+
+void greet() {
+    cout << "Let's play the Number Guessing Game" << endl;
+}
+
+int getRange() {
+    int range;
+    cout << "You decide on the range [1..UB]: ";
+    cin >> range;
+    return range;
+}
+
+char getResponse(int guess) {
+    char response;
+    cout << "Is it " << guess << "? (H = Higher, L = Lower, C = Correct): ";
+    cin >> response;
+    return toupper(response);
+}
+
+void playGame(int upper) {
+    int low = 1, high = upper, tries = 0, guess;
+    cout << "YOU pick a number between 1-" << upper << endl;
+    cout << "I will try to guess the number." << endl;
+    cout << "Legend: C = Correct, L = Lower, H = Higher" << endl;
+    cout << "Have the number now. Let's start!" << endl;
+    char resp;
+    do {
+        guess = (low + high) / 2;
+        resp = getResponse(guess);
+        tries++;
+        if (resp == 'H')
+            low = guess + 1;
+        else if (resp == 'L')
+            high = guess - 1;
+    } while (resp != 'C');
+    cout << "That took me " << tries << " tries!" << endl;
+}
+
+int main() {
+    greet();
+    int upper = getRange();
+    playGame(upper);
+    return 0;
+}

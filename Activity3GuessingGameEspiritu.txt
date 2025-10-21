@@ -1,0 +1,100 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+// Display welcome and role prompt
+void showWelcome() {
+    cout << "This is the Number Guessing Game." << endl;
+    cout << "\nYou can choose which role to play." << endl;
+    cout << "(1) Keeper: Pick the mystery number. I guess." << endl;
+    cout << "(2) Guesser: You guess the number. I pick it." << endl;
+}
+
+// Ask user for desired role
+int getRoleChoice() {
+    int choice;
+    cout << "How do you want to play? [1/2] ";
+    cin >> choice;
+    return choice;
+}
+
+// Ask for the upper bound of the guessing range
+int getUpperBound() {
+    int ub;
+    cout << "\nYou decide on the range [1..UB]: ";
+    cin >> ub;
+    return ub;
+}
+
+// Computer picks a number, user guesses
+void userGuesses(int upper) {
+    srand(time(0));
+    int secret = rand() % upper + 1;
+    int guess, tries = 0;
+    cout << "\nI'll pick a number between 1-" << upper << endl;
+    cout << "You try to guess the number.\n" << endl;
+    do {
+        cout << "Your guess? ";
+        cin >> guess;
+        tries++;
+        if (guess < secret)
+            cout << "Try Higher!" << endl;
+        else if (guess > secret)
+            cout << "Try Lower!" << endl;
+        else
+            cout << "That is correct!" << endl;
+    } while (guess != secret);
+    cout << "\nThat took you " << tries << " tries!" << endl;
+}
+
+// User picks a number, computer guesses
+void computerGuesses(int upper) {
+    int low = 1, high = upper, tries = 0, guess;
+    char response;
+    cout << "\nYOU pick a number between 1-" << upper << endl;
+    cout << "I will try to guess the number." << endl;
+    cout << "\nEither my guess is CORRECT, or tell me if\n";
+    cout << "I should try HIGHER or LOWER next time." << endl;
+    cout << "Legend: C = Correct, L = Lower, H = Higher\n" << endl;
+    cout << "I have the number now. Let's start!\n" << endl;
+    do {
+        guess = (low + high) / 2;
+        cout << "Is it " << guess << "? ";
+        cin >> response;
+        response = toupper(response);
+        tries++;
+        if (response == 'H')
+            low = guess + 1;
+        else if (response == 'L')
+            high = guess - 1;
+    } while (response != 'C');
+    cout << "\nThat took me " << tries << " tries!" << endl;
+}
+
+// Ask user if they'd like to play again
+bool askReplay() {
+    char again;
+    cout << "Wanna play again?(y/n) ";
+    cin >> again;
+    return (again == 'y' || again == 'Y');
+}
+
+int main() {
+    do {
+        showWelcome();
+        int role = getRoleChoice();
+        if (role == 2) {
+            cout << "\nYou decided on being the GUESSER." << endl;
+            int upper = getUpperBound();
+            userGuesses(upper);
+        }
+        else if (role == 1) {
+            cout << "\nYou decided on being the PICKER." << endl;
+            int upper = getUpperBound();
+            computerGuesses(upper);
+        }
+    } while (askReplay());
+
+    return 0;
+}
